@@ -589,6 +589,10 @@ fi
 export CLAUDE_CODE_NO_FLICKER=1
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
+# BEGIN local OMX shared-server compatibility
+[[ -r "$HOME/.local/share/omx-shared-support/shell.zsh" ]] && source "$HOME/.local/share/omx-shared-support/shell.zsh"
+# END local OMX shared-server compatibility
+
 if command -v zoxide &> /dev/null; then
   # zoxide (better cd with frecency); must stay last, after anything that defines cd or hooks
   eval "$(zoxide init zsh --cmd cd)"
