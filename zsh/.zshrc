@@ -447,6 +447,9 @@ if [[ "$(uname)" == "Linux" ]]; then
     export PATH="$PATH:$HOME/.local/bin"
     export PATH="$PATH:$HOME/.local/kitty.app/bin"
     [[ -n "$JAVA_HOME" ]] && export PATH=$PATH:$JAVA_HOME/bin
+    # bun
+    export BUN_INSTALL="$HOME/.bun"
+    export PATH="$BUN_INSTALL/bin:$PATH"
 
     # JetBrains ToolBox
     export PATH="$PATH:$HOME/.local/share/JetBrains/Toolbox/apps/clion/bin"
