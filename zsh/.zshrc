@@ -567,13 +567,13 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="$(gh auth token 2>/dev/null)"
 # ============================================
 if [[ "$(uname)" == "Darwin" ]]; then
   export DIGITALOCEAN_API_TOKEN="$(security find-generic-password -a "$USER" -s DIGITALOCEAN_API_TOKEN -w 2>/dev/null)"
+  export DIGITALOCEAN_TOKEN="$DIGITALOCEAN_API_TOKEN"
 fi
 
 export PLANNOTATOR_REMOTE=0
 export PLANNOTATOR_PORT=19432
 
 # claude-mem: resolve current version dynamically so plugin upgrades don't break this alias
-alias claude-mem='bun "$(ls -d $HOME/.claude/plugins/cache/thedotmack/claude-mem/*/scripts/worker-service.cjs 2>/dev/null | sort -V | tail -1)"'
 
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
