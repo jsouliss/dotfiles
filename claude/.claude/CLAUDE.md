@@ -46,7 +46,7 @@ I'm Jerry. I work across web development, cybersecurity (Hack the Box), infrastr
 
 | Directory | Purpose | Notes |
 |-----------|---------|-------|
-| `~/Projects/` | Active repos (DSA, genesis, Playground, claude-mods) | nimbus only; sandbox write-allowed |
+| `~/Projects/` | Active repos (claude-mods) | nimbus only; sandbox write-allowed |
 | `~/Services/` | nimbus services repo (`jsouliss/nimbus`, private): monitor, dsa-daily, claude-md-drift-auditor, shared user units, `system/` snapshot of root units. `eva/` and `job-sweep/` live inside it but are their own repos | nimbus only; `~/.config/systemd/user/` units are symlinks into it, so deploy = `git pull` + `systemctl --user daemon-reload` |
 | `~/Magi/` | Infrastructure docs workspace | nimbus only; has its own CLAUDE.md; sandbox write-allowed |
 | `~/dotfiles/` | GNU Stow-managed configs (nvim, zsh, tmux, p10k, git, ghostty, kitty, opencode, claude) | the `claude` package provides `~/.claude/CLAUDE.md`, `skills/save-progress`, `skills/swarm`, `scripts/` on every machine; `bootstrap.sh` in progress |
