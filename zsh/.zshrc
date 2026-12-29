@@ -61,7 +61,19 @@ command -v exegol &>/dev/null && eval "$(register-python-argcomplete --no-defaul
 # ============================================
 # THEME & PROMPT
 # ============================================
+# Silence zsh/mathfunc load error (Kali zsh 5.9.2-2+b1 was built against glibc
+# 2.44; Kali rolling ships 2.43 → mathfunc.so references sinh@GLIBC_2.44 /
+# cosh@GLIBC_2.44 that the linker can't resolve). p10k doesn't use any
+# mathfunc functions. Drop this shim once Kali's zsh is rebuilt against 2.43.
+zmodload() {
+  if (( ${@[(Ie)zsh/mathfunc]} )); then
+    builtin zmodload "$@" 2>/dev/null
+  else
+    builtin zmodload "$@"
+  fi
+}
 source ~/powerlevel10k/powerlevel10k.zsh-theme
+unfunction zmodload
 typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh
@@ -556,6 +568,9 @@ if command -v codex &> /dev/null; then
   eval "$(codex completion zsh)"
 fi
 alias cauto="codex --profile safe-auto"
+
+# Trixy — Claude with Discord channel
+alias trixy="claude --channels plugin:discord@claude-plugins-official"
 
 # ============================================
 # GitHub OAuth OAuth
